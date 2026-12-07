@@ -1,4 +1,4 @@
-﻿namespace Final_Task
+﻿namespace FinalTask
 {
     public enum Suit
     {
@@ -7,7 +7,7 @@
         Clubs, //Трефы
         Spades //Пики
     }
-           
+
     public enum Rank
     {
         Six,
@@ -31,9 +31,5 @@
             Suit = suit;
             Rank = rank;
         }
-
-
     }
-
-
 }
