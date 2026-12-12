@@ -1,5 +1,6 @@
-﻿namespace FinalTask
+﻿namespace FinalTask.Primitives
 {
+    [Serializable]
     public class WrongDiceNumberException : Exception
     {
         public WrongDiceNumberException() { }

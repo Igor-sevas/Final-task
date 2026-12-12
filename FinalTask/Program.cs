@@ -1,15 +1,16 @@
 ﻿using System;
-
+using FinalTask.Primitives;
 namespace FinalTask
-{
+{ 
+
     internal class Program
     {
         static void Main(string[] args)
         {
             var random = new Random();
 
-            Suit[] suits = Enum.GetValues<Suit>();
-            Rank[] ranks = Enum.GetValues<Rank>();
+            CardSuit[] suits = Enum.GetValues<CardSuit>();
+            CardRank[] ranks = Enum.GetValues<CardRank>();
 
             var card = new Card(
                 suits[random.Next(suits.Length)],
