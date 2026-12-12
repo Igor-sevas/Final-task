@@ -1,22 +1,22 @@
-﻿using System;
-using FinalTask.Primitives;
-namespace FinalTask
-{ 
+﻿using FinalTask.CasinoApp;
 
+namespace FinalTask
+{
     internal class Program
     {
         static void Main(string[] args)
         {
-            var random = new Random();
+            string path;
+            while (true)
+            {
+                Console.Write("Enter save folder path: ");
+                path = Console.ReadLine();
+                if (!string.IsNullOrWhiteSpace(path)) break;
+                Console.WriteLine("Path must not be empty. Try again.");
+            }
 
-            CardSuit[] suits = Enum.GetValues<CardSuit>();
-            CardRank[] ranks = Enum.GetValues<CardRank>();
-
-            var card = new Card(
-                suits[random.Next(suits.Length)],
-                ranks[random.Next(ranks.Length)]);
-
-            Console.WriteLine($"The card is the {card.Rank} of {card.Suit}");
+            var casino = new Casino(path); 
+            casino.StartGame();
         }
     }
 }

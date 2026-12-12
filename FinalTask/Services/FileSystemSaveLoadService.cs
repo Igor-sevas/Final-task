@@ -8,14 +8,14 @@ namespace FinalTask.Services
         public FileSystemSaveLoadService(string basePath)
         {
             if (string.IsNullOrWhiteSpace(basePath))
-                throw new ArgumentException("Путь не может быть пустым.", nameof(basePath));
+                throw new ArgumentException("The path cannot be empty.", nameof(basePath));
             _basePath = basePath;
             EnsureDirectoryExists();
         }
         public void SaveData(string data, string id)
         {
             if (string.IsNullOrWhiteSpace(id))
-                throw new ArgumentException("Идентификатор не может быть пустым.", nameof(id));
+                throw new ArgumentException("The identifier cannot be empty.", nameof(id));
             EnsureDirectoryExists();
             string filePath = GetFilePath(id);
             File.WriteAllText(filePath, data ?? string.Empty);
@@ -24,7 +24,7 @@ namespace FinalTask.Services
         public string LoadData(string id)
         {
             if (string.IsNullOrWhiteSpace(id))
-                throw new ArgumentException("Идентификатор не может быть пустым.", nameof(id));
+                throw new ArgumentException("The identifier cannot be empty.", nameof(id));
             EnsureDirectoryExists();
             string filePath = GetFilePath(id);
             if (!File.Exists(filePath))
